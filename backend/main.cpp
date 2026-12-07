@@ -27,12 +27,19 @@ int main() {
 
     float timer = 0;
     float interval = 0.1f;
+    bool running = false;
 
     while (!WindowShouldClose()) {
-        timer += GetFrameTime();
-        if(timer >= interval) {
-            gameOfLife(board);
-            timer = 0;
+        if(IsKeyPressed(KEY_SPACE)) {
+            running = !running;
+        }
+        if(!running && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) ToggleCell(board);
+        if(running) {
+            timer += GetFrameTime();
+            if(timer >= interval) {
+                gameOfLife(board);
+                timer = 0;
+            }
         }
         BeginDrawing();
 
@@ -47,14 +54,5 @@ int main() {
 
     CloseWindow();
 
-    // int t;
-    // // cin >> t;
-    // // // init board
-    // t = 20;
-    // for(int i = 0; i < t; i++){
-    //     gameOfLife(board);
-    //     // print board
-    //     DrawBoard(board);
-    // }
     return 0;
 }
