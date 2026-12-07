@@ -6,13 +6,34 @@
 int main() {
     // int m, n;
     // cin >> m >> n;
-    int m = 20, n = 30;
+    int m = 11, n = 18;
     vector<vector<int>> board(m, vector<int>(n, 0));
 
-    InitWindow(1000, 800, "Game of Life");
+    board[1][2] = 1;
+    board[2][3] = 1;
+    board[3][1] = 1;
+    board[3][2] = 1;
+    board[3][3] = 1;
+    
+    board[5][2] = 1;
+    board[5][3] = 1;
+    // board[5][4] = 1;
+    board[6][1] = 1;
+    // board[6][2] = 1;
+    board[6][3] = 1;
+
+    InitWindow(1200, 800, "Game of Life");
     SetTargetFPS(60);
 
+    float timer = 0;
+    float interval = 0.1f;
+
     while (!WindowShouldClose()) {
+        timer += GetFrameTime();
+        if(timer >= interval) {
+            gameOfLife(board);
+            timer = 0;
+        }
         BeginDrawing();
 
         ClearBackground(RAYWHITE);
@@ -26,12 +47,14 @@ int main() {
 
     CloseWindow();
 
-    int t;
-    // cin >> t;
-    // // init board
+    // int t;
+    // // cin >> t;
+    // // // init board
+    // t = 20;
     // for(int i = 0; i < t; i++){
     //     gameOfLife(board);
     //     // print board
+    //     DrawBoard(board);
     // }
     return 0;
 }
