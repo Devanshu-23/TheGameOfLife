@@ -33,7 +33,10 @@ int main() {
         if(IsKeyPressed(KEY_SPACE)) {
             running = !running;
         }
-        if(!running && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) ToggleCell(board);
+        // if(!running && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) ToggleCell(board);
+        if(!running && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) ToggleCellp1(board);
+        if(!running && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) ToggleCellp2(board);
+
         if(running) {
             timer += GetFrameTime();
             if(timer >= interval) {
